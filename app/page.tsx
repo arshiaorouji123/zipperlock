@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import ZipperDemo from '../components/ZipperDemo';
+import HeroShowcase from '../components/HeroShowcase';
 import DemoPlayground from '../components/DemoPlayground';
 import DesignThumb from '../components/DesignThumb';
 import { BACKGROUNDS, DEFAULT_DESIGN, type Design } from '../lib/design';
@@ -9,7 +9,6 @@ import { GUIDES } from '../lib/guides';
 import AdSlot from '../components/AdSlot';
 import { CATEGORIES, LIBRARY, type CatId } from '../lib/library';
 
-const heroDesign = THEMES[0].design;
 const FEATURED = [
   'theme-cute-kitty-hat',
   'theme-black-purple-rose',
@@ -87,10 +86,10 @@ export default function Home() {
       <section className="hero">
         <div className="wrap hero-grid">
           <div className="hero-copy">
-            <p className="eyebrow">Zipper lock screen maker</p>
+            <p className="eyebrow hero-badge">Interactive 3D zipper lock screen maker</p>
             <h1>
-              Zip up your screen in <span className="gold">gold</span>, <span className="silver">silver</span> or{' '}
-              <span className="purple">violet</span>.
+              Zip up your screen in <span className="gold shimmer-text">gold</span>, <span className="silver shimmer-text">silver</span> or{' '}
+              <span className="purple shimmer-text">violet</span>.
             </h1>
             <p className="lead">
               Turn any photo into a metallic zipper lock screen wallpaper. Pick the teeth, the puller and the finish, add a clock,
@@ -103,6 +102,9 @@ export default function Home() {
               <Link href="#demo" className="btn-ghost lg">
                 Try Zipper Simulator
               </Link>
+              <Link href="/guides/" className="btn-ghost lg">
+                Step-by-step Guides
+              </Link>
             </div>
             <ul className="hero-points">
               <li>No sign-up</li>
@@ -111,10 +113,40 @@ export default function Home() {
               <li>Works offline as an app</li>
             </ul>
           </div>
-          <div className="hero-phone">
-            <ZipperDemo design={heroDesign} label="Gold zipper lock demo — drag the puller down" />
-            <p className="hero-hint">↑ Drag the puller down</p>
-          </div>
+          <HeroShowcase />
+        </div>
+      </section>
+
+      {/* Quick Start Paths */}
+      <section className="home-paths" aria-label="Quick start paths">
+        <div className="wrap paths-grid">
+          <Link href="/studio/" className="path-card">
+            <span className="path-icon" aria-hidden>
+              ✨
+            </span>
+            <div>
+              <b>Customise with your photo</b>
+              <p className="muted small">Upload a picture, pick 12 metals & 22 pullers, and export cleanly.</p>
+            </div>
+          </Link>
+          <Link href="/themes/" className="path-card">
+            <span className="path-icon" aria-hidden>
+              🎨
+            </span>
+            <div>
+              <b>Start from 47+ themes</b>
+              <p className="muted small">Ready-made wallpapers with matched zippers and clocks.</p>
+            </div>
+          </Link>
+          <Link href="/guides/" className="path-card">
+            <span className="path-icon" aria-hidden>
+              📘
+            </span>
+            <div>
+              <b>Follow step-by-step guides</b>
+              <p className="muted small">Clear tutorials for every tool plus Android & iPhone setup.</p>
+            </div>
+          </Link>
         </div>
       </section>
 

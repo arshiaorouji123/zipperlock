@@ -30,6 +30,7 @@ export function Header() {
       <div className="wrap header-inner">
         <Logo />
         <nav aria-label="Main">
+          <Link href="/">Home</Link>
           <Link href="/studio/">Studio</Link>
           <Link href="/themes/">Themes</Link>
           <Link href="/designs/">Designs</Link>
@@ -48,6 +49,7 @@ export function Header() {
             <span aria-hidden>☰</span>
           </summary>
           <nav aria-label="Mobile">
+            <Link href="/">Home</Link>
             <Link href="/studio/">Studio</Link>
             <Link href="/designs/">Design library</Link>
             <Link href="/simulator/">Simulator</Link>

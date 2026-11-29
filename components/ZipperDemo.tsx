@@ -19,6 +19,8 @@ interface Props {
   reveal?: HTMLCanvasElement | null;
   /** keep it open after unlocking instead of zipping back */
   stayOpen?: boolean;
+  /** gently unzip & re-zip once on mount/change to invite interaction */
+  autoPeek?: boolean;
   onUnlock?: () => void;
   className?: string;
 }
@@ -35,6 +37,7 @@ export default function ZipperDemo({
   haptics = false,
   reveal = null,
   stayOpen = false,
+  autoPeek = false,
   onUnlock,
   className = '',
 }: Props) {
@@ -147,8 +150,22 @@ export default function ZipperDemo({
     to(0, 800);
   }, [to]);
 
-  // Stationary: no automatic unprompted movement / bounce
-  useEffect(() => () => cancel.current(), []);
+  useEffect(() => {
+    if (!autoPeek) return () => cancel.current();
+    if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      return () => cancel.current();
+    }
+    const timer = window.setTimeout(() => {
+      if (touched.current) return;
+      to(0.38, 850, () => {
+        if (!touched.current) to(0, 850);
+      });
+    }, 500);
+    return () => {
+      window.clearTimeout(timer);
+      cancel.current();
+    };
+  }, [autoPeek, design, to]);
 
   const pt = (e: React.PointerEvent) => {
     const c = canvasRef.current!;
