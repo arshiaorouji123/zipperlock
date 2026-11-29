@@ -17,6 +17,14 @@ export default function ProjectsPage() {
           <p className="eyebrow">My projects</p>
           <h1>Saved designs</h1>
           <p className="muted">Stored only in this browser on this device. Clearing site data will remove them.</p>
+          <div className="head-help">
+            <a href="#tutorial" className="chip">
+              How saved projects work ↓
+            </a>
+            <Link href="/guides/how-to-use-zipperlock-studio/" className="chip">
+              Studio guide
+            </Link>
+          </div>
         </div>
         <Link href="/studio/" className="btn-primary">
           + New design

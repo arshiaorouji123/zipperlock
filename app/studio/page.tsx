@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { Suspense } from 'react';
 import Studio from '../../components/Studio';
 import SectionTutorial from '../../components/SectionTutorial';
@@ -16,8 +17,18 @@ export default function StudioPage() {
   return (
     <div className="wrap studio-page">
       <div className="studio-head">
-        <h1>Zipper Lock Studio</h1>
-        <p className="muted">Everything updates live. Your photo never leaves this device.</p>
+        <div>
+          <h1>Zipper Lock Studio</h1>
+          <p className="muted">Everything updates live. Your photo never leaves this device.</p>
+        </div>
+        <div className="head-help">
+          <a href="#tutorial" className="chip">
+            Step-by-step tutorial ↓
+          </a>
+          <Link href="/guides/how-to-use-zipperlock-studio/" className="chip">
+            Full Studio guide
+          </Link>
+        </div>
       </div>
       <Suspense fallback={<div className="studio-fallback">Loading the studio…</div>}>
         <Studio />

@@ -151,9 +151,14 @@ export default function Home() {
               <span>PNG or JPEG at native resolution for 9 device types.</span>
             </li>
           </ul>
-          <Link href="/studio/" className="btn-primary">
-            Open the Studio
-          </Link>
+          <div className="cta-row">
+            <Link href="/studio/" className="btn-primary">
+              Open the Studio
+            </Link>
+            <Link href="/guides/how-to-use-zipperlock-studio/" className="btn-ghost">
+              Step-by-step Studio guide
+            </Link>
+          </div>
         </div>
       </section>
 

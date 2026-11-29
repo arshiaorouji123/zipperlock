@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import SimulatorApp from '../../components/SimulatorApp';
 import SectionTutorial from '../../components/SectionTutorial';
 import JsonLd from '../../components/JsonLd';
@@ -18,6 +19,14 @@ export default function SimulatorPage() {
         <p className="eyebrow">Unlock simulator</p>
         <h1>Drag the puller. Hear the zip.</h1>
         <p className="muted">Pull past halfway to unlock. Change the metal, teeth and sound to find your favourite feel.</p>
+        <div className="head-help">
+          <a href="#tutorial" className="chip">
+            How the simulator works ↓
+          </a>
+          <Link href="/guides/zipper-lock-screen-apps-vs-wallpapers/" className="chip">
+            Apps vs Wallpapers guide
+          </Link>
+        </div>
       </div>
       <SimulatorApp />
       <SectionTutorial id="simulator" />

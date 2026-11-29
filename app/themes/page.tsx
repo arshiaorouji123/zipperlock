@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import ThemeLibrary from '../../components/ThemeLibrary';
 import SectionTutorial from '../../components/SectionTutorial';
 import JsonLd from '../../components/JsonLd';
@@ -18,6 +19,14 @@ export default function ThemesPage() {
         <p className="eyebrow">Theme library</p>
         <h1>Complete looks, ready to customise</h1>
         <p className="muted">Each theme combines a background, zipper style and clock design. Open one and swap in your own photo.</p>
+        <div className="head-help">
+          <a href="#tutorial" className="chip">
+            How to customise themes ↓
+          </a>
+          <Link href="/guides/how-to-customize-zipper-themes/" className="chip">
+            Full Theme guide
+          </Link>
+        </div>
       </div>
       <ThemeLibrary />
       <SectionTutorial id="themes" />

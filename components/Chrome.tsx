@@ -36,6 +36,7 @@ export function Header() {
           <Link href="/simulator/">Simulator</Link>
           <Link href="/styles/">Styles</Link>
           <Link href="/tools/">Tools</Link>
+          <Link href="/guides/">Guides</Link>
           <Link href="/projects/">My Projects</Link>
         </nav>
         <Link href="/studio/" className="btn-primary sm header-cta">

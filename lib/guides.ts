@@ -3,8 +3,17 @@
  */
 export type Block = { h?: string; p?: string; ol?: string[]; ul?: string[]; tip?: string };
 
+export type GuideCategory = 'workflow' | 'setup' | 'craft';
+
+export const GUIDE_CATEGORIES: Record<GuideCategory, string> = {
+  workflow: 'Using ZipperLock',
+  setup: 'Phone Setup',
+  craft: 'Design & Craft',
+};
+
 export interface Guide {
   slug: string;
+  category: GuideCategory;
   title: string;
   description: string;
   updated: string;
@@ -16,6 +25,7 @@ export interface Guide {
 export const GUIDES: Guide[] = [
   {
     slug: 'set-lock-screen-wallpaper-android',
+    category: 'setup',
     title: 'How to Set a Custom Lock Screen Wallpaper on Android',
     description: 'Step-by-step instructions for Samsung, Pixel and other Android phones, plus fixes for blurry, zoomed or shifted wallpapers.',
     updated: '2026-11-09',
@@ -72,6 +82,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'set-lock-screen-wallpaper-iphone',
+    category: 'setup',
     title: 'How to Set a Custom Lock Screen Wallpaper on iPhone',
     description: 'Add your own image to the iPhone lock screen, avoid clock overlaps and stop the Depth and Perspective effects from moving your design.',
     updated: '2026-11-09',
@@ -112,6 +123,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'choosing-photos-for-zipper-wallpapers',
+    category: 'craft',
     title: 'Choosing the Right Photo for a Zipper Lock Screen',
     description: 'Composition, colour and contrast tips that make a zipper design look intentional instead of cluttered.',
     updated: '2026-11-09',
@@ -153,6 +165,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'phone-screen-resolutions-explained',
+    category: 'setup',
     title: 'Phone Wallpaper Sizes and Screen Resolutions Explained',
     description: 'What resolution and aspect ratio mean for wallpapers, common sizes for Android and iPhone, and how to pick the right export.',
     updated: '2026-11-09',
@@ -192,6 +205,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'zipper-anatomy-teeth-sliders-pullers',
+    category: 'craft',
     title: 'Zipper Anatomy: Teeth, Sliders and Pullers',
     description: 'The real-world parts of a zipper and how they inspired the styles in ZipperLock — from metal teeth to coil chains and teardrop pulls.',
     updated: '2026-11-09',
@@ -231,6 +245,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'zipper-lock-screen-apps-vs-wallpapers',
+    category: 'workflow',
     title: 'Zipper Lock Screen Apps vs Zipper Wallpapers: What’s the Difference?',
     description: 'An honest look at how zipper lock screen apps work, their trade-offs, and when a zipper wallpaper is the better choice.',
     updated: '2026-11-09',
@@ -268,6 +283,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'how-to-use-zipperlock-studio',
+    category: 'workflow',
     title: 'How to Use ZipperLock Studio: Complete Step-by-Step Guide',
     description: 'Master the ZipperLock Studio editor: upload photos, position metallic zippers, style the clock and export native wallpapers for Android and iPhone.',
     updated: '2026-11-29',
@@ -311,6 +327,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'how-to-customize-zipper-themes',
+    category: 'workflow',
     title: 'How to Customise Ready-Made Zipper Lock Screen Themes',
     description: 'Step-by-step tutorial on filtering ZipperLock themes, swapping in your own photo, and exporting matched zipper and clock designs.',
     updated: '2026-11-29',
@@ -342,6 +359,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'how-to-use-design-library',
+    category: 'workflow',
     title: 'How to Browse, Preview, and Recolour the 230+ Design Library',
     description: 'Learn how to search 18 categories of vector zipper lock screen artworks, test the interactive unzip preview, and customise illustration colours.',
     updated: '2026-11-29',

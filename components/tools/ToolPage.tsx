@@ -18,6 +18,14 @@ export default function ToolPage({ slug, intro, children, about }: { slug: strin
           <span aria-hidden>{t.icon}</span> {t.name}
         </h1>
         <p className="muted">{intro}</p>
+        <div className="head-help">
+          <a href="#tutorial" className="chip">
+            How to use this tool ↓
+          </a>
+          <Link href="/guides/" className="chip">
+            All guides
+          </Link>
+        </div>
       </div>
       {children}
       {about && <section className="tool-about">{about}</section>}

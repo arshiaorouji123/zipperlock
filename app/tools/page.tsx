@@ -19,6 +19,14 @@ export default function ToolsHub() {
         <p className="eyebrow">Creative tools</p>
         <h1>Tools for better lock screens</h1>
         <p className="muted">Every tool runs in your browser. Your images are never uploaded.</p>
+        <div className="head-help">
+          <a href="#tutorial" className="chip">
+            How to use these tools ↓
+          </a>
+          <Link href="/guides/" className="chip">
+            All guides & tutorials
+          </Link>
+        </div>
       </div>
       <div className="tool-grid tools-hub">
         {TOOLS.map((t) => (

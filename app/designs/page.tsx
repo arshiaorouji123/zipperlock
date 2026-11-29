@@ -25,6 +25,14 @@ export default function DesignsPage() {
           Every design is original artwork drawn by ZipperLock, so it stays sharp at any resolution and every colour can be changed. Tap one to try the
           unzip, then customise it in the Studio.
         </p>
+        <div className="head-help">
+          <a href="#tutorial" className="chip">
+            How to edit & recolour designs ↓
+          </a>
+          <Link href="/guides/how-to-use-design-library/" className="chip">
+            Full Design Library guide
+          </Link>
+        </div>
       </div>
       <nav className="cat-links" aria-label="Categories">
         {counts.map(([c, n]) => (

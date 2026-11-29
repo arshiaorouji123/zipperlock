@@ -138,6 +138,12 @@ export default function StylesPage() {
           <a href="#pullers" className="chip">
             Pullers
           </a>
+          <a href="#tutorial" className="chip">
+            Tutorial ↓
+          </a>
+          <Link href="/guides/zipper-anatomy-teeth-sliders-pullers/" className="chip">
+            Zipper anatomy guide
+          </Link>
         </nav>
       </div>
 
