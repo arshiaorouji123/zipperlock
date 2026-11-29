@@ -4,10 +4,10 @@ import ZipperDemo from './ZipperDemo';
 import { THEMES } from '../lib/presets';
 
 const HERO_PRESETS = [
-  { id: 'theme-cute-kitty-hat', short: 'Kitty Pink' },
-  { id: 'theme-black-purple-rose', short: 'Royal Rose' },
-  { id: 'theme-fire-wolf-flame', short: 'Fire Wolf' },
-  { id: 'theme-gaming-cyber-setup', short: 'Cyber Neon' },
+  { id: 'cute-kitty-hat', short: 'Kitty Pink' },
+  { id: 'black-purple-rose', short: 'Royal Rose' },
+  { id: 'fire-wolf-flame', short: 'Fire Wolf' },
+  { id: 'gaming-cyber-setup', short: 'Cyber Neon' },
 ]
   .map((item) => ({ ...item, theme: THEMES.find((t) => t.id === item.id) }))
   .filter((item): item is { id: string; short: string; theme: (typeof THEMES)[number] } => Boolean(item.theme));
