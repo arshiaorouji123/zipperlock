@@ -2973,8 +2973,21 @@ input[type='range']:disabled {
     background-position: 200% center;
   }
 }
+.hero-copy h1 {
+  max-width: 17ch;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.35), rgba(139, 92, 246, 0.35), transparent);
+  pointer-events: none;
+}
 .home-paths {
-  padding: 0 0 28px;
+  padding: 28px 0 32px;
 }
 .paths-grid {
   display: grid;

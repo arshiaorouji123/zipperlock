@@ -102,9 +102,6 @@ export default function Home() {
               <Link href="#demo" className="btn-ghost lg">
                 Try Zipper Simulator
               </Link>
-              <Link href="/guides/" className="btn-ghost lg">
-                Step-by-step Guides
-              </Link>
             </div>
             <ul className="hero-points">
               <li>No sign-up</li>
@@ -201,12 +198,12 @@ export default function Home() {
             <p className="eyebrow">Wallpaper themes & designs</p>
             <h2>{LIBRARY.length} original zipper designs & themes</h2>
             <p className="muted">Ultra-realistic 3D metallic zippers, jewelry pullers, and trending lock screen wallpapers ready to customize.</p>
-            <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'center' }}>
+            <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', alignItems: 'center' }}>
               <Link href="/themes/" className="btn-primary sm">
-                Explore 47 Wallpaper Themes →
+                Explore 47 Themes
               </Link>
-              <Link href="/designs/" className="link">
-                Explore full library →
+              <Link href="/designs/" className="btn-ghost sm">
+                Browse 230+ Designs
               </Link>
             </div>
           </div>
@@ -238,7 +235,7 @@ export default function Home() {
             <p className="eyebrow">Unlock simulator</p>
             <h2>Feel the zip before you download</h2>
             <Link href="/simulator/" className="link">
-              Full simulator with sound →
+              Open full simulator with sound
             </Link>
           </div>
           <DemoPlayground />
@@ -252,7 +249,7 @@ export default function Home() {
             <p className="eyebrow">Featured zipper styles</p>
             <h2>Twelve metallic finishes</h2>
             <Link href="/styles/" className="link">
-              Discover Zipper Styles →
+              Compare all finishes, teeth & pullers
             </Link>
           </div>
           <div className="card-grid six">
@@ -404,7 +401,7 @@ export default function Home() {
             <p className="eyebrow">Guides</p>
             <h2>Get the best result</h2>
             <Link href="/guides/" className="link">
-              All guides →
+              Browse all guides
             </Link>
           </div>
           <div className="guide-list three">
@@ -485,8 +482,32 @@ export default function Home() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             '@context': 'https://schema.org',
-            '@type': 'FAQPage',
-            mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+            '@graph': [
+              {
+                '@type': 'WebApplication',
+                name: 'ZipperLock',
+                url: 'https://zipperlock.net/',
+                applicationCategory: 'DesignApplication',
+                operatingSystem: 'Any (web browser)',
+                offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+                description:
+                  'Design metallic zipper lock screen wallpapers with your own photo in your browser. 12 metal finishes, 17 teeth styles, 22 puller charms, and native Android & iPhone sizes.',
+              },
+              {
+                '@type': 'HowTo',
+                name: 'How to Create a Zipper Lock Screen Wallpaper',
+                step: [
+                  { '@type': 'HowToStep', position: 1, name: 'Choose a photo', text: 'Upload your own or start from a ready background.' },
+                  { '@type': 'HowToStep', position: 2, name: 'Style the zipper', text: 'Pick a finish, teeth and puller, then drag it into place.' },
+                  { '@type': 'HowToStep', position: 3, name: 'Add the details', text: 'Clock, date and a short name or message — or keep it clean.' },
+                  { '@type': 'HowToStep', position: 4, name: 'Download & set', text: 'Save at your screen’s resolution and set it as your lock screen.' },
+                ],
+              },
+              {
+                '@type': 'FAQPage',
+                mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+              },
+            ],
           }),
         }}
       />
