@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Suspense } from 'react';
 import LibraryBrowser from '../../components/LibraryBrowser';
+import SectionTutorial from '../../components/SectionTutorial';
 import JsonLd from '../../components/JsonLd';
 import { CATEGORIES, LIBRARY, type CatId } from '../../lib/library';
 import { SITE } from '../../lib/site';
@@ -35,14 +36,26 @@ export default function DesignsPage() {
       <Suspense fallback={<p className="muted">Loading designs…</p>}>
         <LibraryBrowser />
       </Suspense>
+      <SectionTutorial id="designs" />
       <JsonLd
         data={{
           '@context': 'https://schema.org',
-          '@type': 'CollectionPage',
-          name: 'ZipperLock design library',
-          url: `${SITE.url}/designs/`,
-          numberOfItems: LIBRARY.length,
-          hasPart: counts.map(([c]) => ({ '@type': 'CollectionPage', name: CATEGORIES[c].name, url: `${SITE.url}/designs/${c}/` })),
+          '@graph': [
+            {
+              '@type': 'CollectionPage',
+              name: 'ZipperLock design library',
+              url: `${SITE.url}/designs/`,
+              numberOfItems: LIBRARY.length,
+              hasPart: counts.map(([c]) => ({ '@type': 'CollectionPage', name: CATEGORIES[c].name, url: `${SITE.url}/designs/${c}/` })),
+            },
+            {
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+                { '@type': 'ListItem', position: 2, name: 'Designs', item: `${SITE.url}/designs/` },
+              ],
+            },
+          ],
         }}
       />
     </div>

@@ -7,7 +7,7 @@ import { SITE } from '../lib/site';
 export const dynamic = 'force-static';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date('2026-11-09');
+  const now = new Date('2026-11-29');
   const pages: [string, number, 'weekly' | 'monthly' | 'yearly'][] = [
     ['/', 1, 'weekly'],
     ['/studio/', 0.95, 'monthly'],

@@ -266,6 +266,112 @@ export const GUIDES: Guide[] = [
       },
     ],
   },
+  {
+    slug: 'how-to-use-zipperlock-studio',
+    title: 'How to Use ZipperLock Studio: Complete Step-by-Step Guide',
+    description: 'Master the ZipperLock Studio editor: upload photos, position metallic zippers, style the clock and export native wallpapers for Android and iPhone.',
+    updated: '2026-11-29',
+    readMins: 6,
+    cta: { label: 'Open ZipperLock Studio', href: '/studio/' },
+    body: [
+      {
+        p: 'ZipperLock Studio is a full-featured browser editor for building custom metallic zipper lock screen wallpapers. Every change renders live on a phone-shaped canvas without uploading your photos to any server.',
+      },
+      { h: 'Step 1: Upload or pick a background' },
+      {
+        ol: [
+          'Open the Photo tab and click Upload Photo to select an image from your gallery or computer, or pick a built-in gradient or texture.',
+          'Drag directly on the phone preview to pan your photo, and use Zoom, Rotate, Darken, and Blur sliders so the metallic zipper stands out cleanly.',
+        ],
+      },
+      { h: 'Step 2: Choose metal finish, teeth, and puller' },
+      {
+        ol: [
+          'Switch to the Zipper tab and pick one of 12 metallic finishes (Gold, Silver, Rose Gold, Black Nickel, Violet, Holographic, Ruby, Emerald, Sapphire, and more).',
+          'Select from 17 interlocking teeth geometries (Classic, Coil, Heart, Diamond, Chain, Bow, Clover, Neon) and 22 puller charms (Heart Padlock, Butterfly, Crown, Key, Teddy).',
+          'Adjust Zipper Size, Horizontal or Vertical placement, Tape colour, and Puller Start height.',
+        ],
+      },
+      { h: 'Step 3: Design the clock, date, and name text' },
+      {
+        p: 'In the Clock & Text tab, choose a font, metallic tint, 12h or 24h time, and English or Persian date. You can also add your name or a short quote — or toggle Show clock off if you prefer to rely solely on your phone’s system clock.',
+      },
+      { h: 'Step 4: Export at native resolution or save to My Projects' },
+      {
+        ol: [
+          'Open the Download tab and select your exact phone model (Android FHD+, QHD+, iPhone 15/16, Pro Max, or iPad).',
+          'Choose PNG for razor-sharp graphics or JPEG for smaller files, then click Download Wallpaper.',
+          'Click Save to Projects in the toolbar anytime to store an editable copy in your browser.',
+        ],
+      },
+      {
+        tip: 'Always check your exported wallpaper in the Device Wallpaper Preview tool if you want to verify how the iOS or Android system clock sits over your zipper puller.',
+      },
+    ],
+  },
+  {
+    slug: 'how-to-customize-zipper-themes',
+    title: 'How to Customise Ready-Made Zipper Lock Screen Themes',
+    description: 'Step-by-step tutorial on filtering ZipperLock themes, swapping in your own photo, and exporting matched zipper and clock designs.',
+    updated: '2026-11-29',
+    readMins: 4,
+    cta: { label: 'Browse Theme Library', href: '/themes/' },
+    body: [
+      {
+        p: 'The Theme Library pairs curated wallpapers with matching metallic zippers, teeth, pullers, and clock layouts so you can get a finished lock screen look in seconds.',
+      },
+      { h: 'Step 1: Filter by collection' },
+      {
+        p: 'Use the collection chips at the top of the Theme Library (Kawaii & Aesthetic, Luxury & Diamond, Cyber & Neon, Dark & Gothic, Love & Romance, Steel & Racing) to browse styles that match your mood.',
+      },
+      { h: 'Step 2: Open any theme in the Studio' },
+      {
+        ol: [
+          'Click Customize on the theme card you like.',
+          'ZipperLock loads the theme’s background, zipper finish, teeth geometry, puller charm, and clock into the live editor.',
+        ],
+      },
+      { h: 'Step 3: Keep the artwork or swap your own photo' },
+      {
+        p: 'You can export the theme immediately from the Download tab, or open the Photo tab to replace the backdrop with your own portrait while keeping the theme’s curated zipper and clock styling.',
+      },
+      {
+        tip: 'Pair dark or blurred backgrounds with Gold, Rose Gold, or Holographic zippers for maximum metallic contrast.',
+      },
+    ],
+  },
+  {
+    slug: 'how-to-use-design-library',
+    title: 'How to Browse, Preview, and Recolour the 230+ Design Library',
+    description: 'Learn how to search 18 categories of vector zipper lock screen artworks, test the interactive unzip preview, and customise illustration colours.',
+    updated: '2026-11-29',
+    readMins: 4,
+    cta: { label: 'Explore Design Library', href: '/designs/' },
+    body: [
+      {
+        p: 'Unlike static bitmap images, every artwork in the ZipperLock Design Library is drawn mathematically on canvas. That means every line, heart, flower, and crest scales cleanly to QHD+ and Pro Max resolutions.',
+      },
+      { h: 'Step 1: Filter by category or search' },
+      {
+        p: 'Pick from 18 categories including Love, Football, Cats, Dogs, Anime, Flowers, Galaxy, Luxury, Gaming, Cars, and Dark, or type a keyword into the search field.',
+      },
+      { h: 'Step 2: Test the unzip preview' },
+      {
+        p: 'Tap any design card to open the interactive modal and drag the zipper puller down to preview how the artwork opens.',
+      },
+      { h: 'Step 3: Recolour and export in Studio' },
+      {
+        ol: [
+          'Click Customize in Studio inside the preview modal.',
+          'Use the Artwork tab to change primary, secondary, and accent colours of the illustration.',
+          'Pick your phone model on the Download tab and save the sharp PNG or JPEG.',
+        ],
+      },
+      {
+        tip: 'Because vector artworks stay crisp at any size, they are ideal for tablets and high-DPI flagship phones.',
+      },
+    ],
+  },
 ];
 
 export const getGuide = (slug: string) => GUIDES.find((g) => g.slug === slug);

@@ -1,5 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import SectionTutorial from '../../components/SectionTutorial';
+import JsonLd from '../../components/JsonLd';
+import { SITE } from '../../lib/site';
 import { TOOLS } from '../../lib/tools';
 
 export const metadata: Metadata = {
@@ -28,6 +31,27 @@ export default function ToolsHub() {
           </Link>
         ))}
       </div>
+      <SectionTutorial id="tools" />
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'CollectionPage',
+              name: 'Free Wallpaper & Zipper Design Tools',
+              url: `${SITE.url}/tools/`,
+              description: 'Free browser-based tools for lock screen wallpapers and custom zipper designs.',
+            },
+            {
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+                { '@type': 'ListItem', position: 2, name: 'Tools', item: `${SITE.url}/tools/` },
+              ],
+            },
+          ],
+        }}
+      />
     </div>
   );
 }

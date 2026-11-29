@@ -1,5 +1,8 @@
 import type { Metadata } from 'next';
 import ThemeLibrary from '../../components/ThemeLibrary';
+import SectionTutorial from '../../components/SectionTutorial';
+import JsonLd from '../../components/JsonLd';
+import { SITE } from '../../lib/site';
 
 export const metadata: Metadata = {
   title: 'Zipper Lock Screen Themes — Ready-made Looks',
@@ -17,6 +20,27 @@ export default function ThemesPage() {
         <p className="muted">Each theme combines a background, zipper style and clock design. Open one and swap in your own photo.</p>
       </div>
       <ThemeLibrary />
+      <SectionTutorial id="themes" />
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'CollectionPage',
+              name: 'Zipper Lock Screen Themes',
+              url: `${SITE.url}/themes/`,
+              description: 'Complete zipper lock screen themes with matched wallpapers, metallic zippers, and clocks.',
+            },
+            {
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+                { '@type': 'ListItem', position: 2, name: 'Themes', item: `${SITE.url}/themes/` },
+              ],
+            },
+          ],
+        }}
+      />
     </div>
   );
 }

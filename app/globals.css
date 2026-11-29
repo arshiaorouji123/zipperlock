@@ -2591,3 +2591,92 @@ input[type='range']:disabled {
 .stage-bar .select {
   min-width: 0;
 }
+
+/* section tutorials (SEO + step-by-step guides) */
+.section-tutorial {
+  margin-top: 56px;
+  padding-top: 40px;
+  border-top: 1px solid var(--line);
+}
+.tutorial-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.tutorial-head h2 {
+  margin: 4px 0 8px;
+}
+.tutorial-head .muted {
+  max-width: 68ch;
+  margin: 0;
+}
+.tutorial-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 32px;
+  display: grid;
+  gap: 14px;
+}
+.tutorial-step {
+  display: grid;
+  grid-template-columns: 38px 1fr;
+  gap: 16px;
+  padding: 18px 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.tutorial-step-num {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--bg);
+  background: linear-gradient(135deg, #fff4c4, #d4af37);
+}
+.tutorial-step-body h3 {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+}
+.tutorial-step-body p {
+  margin: 0;
+  line-height: 1.65;
+}
+.tutorial-step-body .tip {
+  margin-top: 12px;
+}
+.tutorial-faq {
+  margin-bottom: 24px;
+}
+.tutorial-faq h3 {
+  margin: 0 0 12px;
+  font-size: 1.1rem;
+}
+.tutorial-related {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  padding: 14px 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+@media (max-width: 640px) {
+  .tutorial-step {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 16px;
+  }
+  .tutorial-step-num {
+    width: 32px;
+    height: 32px;
+    font-size: 0.85rem;
+  }
+}

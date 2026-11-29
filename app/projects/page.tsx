@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import ProjectsApp from '../../components/ProjectsApp';
+import SectionTutorial from '../../components/SectionTutorial';
 
 export const metadata: Metadata = {
   title: 'My Projects',
@@ -22,6 +23,7 @@ export default function ProjectsPage() {
         </Link>
       </div>
       <ProjectsApp />
+      <SectionTutorial id="projects" includeSchema={false} />
     </div>
   );
 }

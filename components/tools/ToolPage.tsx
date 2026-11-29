@@ -1,5 +1,8 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
+import SectionTutorial from '../SectionTutorial';
+import JsonLd from '../JsonLd';
+import { SITE } from '../../lib/site';
 import { getTool, TOOLS } from '../../lib/tools';
 
 /** Shared header + "more tools" footer for every tool page. */
@@ -18,6 +21,7 @@ export default function ToolPage({ slug, intro, children, about }: { slug: strin
       </div>
       {children}
       {about && <section className="tool-about">{about}</section>}
+      <SectionTutorial id={slug} />
       <section className="more-tools">
         <h2>More tools</h2>
         <div className="tool-grid">
@@ -33,6 +37,17 @@ export default function ToolPage({ slug, intro, children, about }: { slug: strin
             ))}
         </div>
       </section>
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+            { '@type': 'ListItem', position: 2, name: 'Tools', item: `${SITE.url}/tools/` },
+            { '@type': 'ListItem', position: 3, name: t.name, item: `${SITE.url}${t.href}` },
+          ],
+        }}
+      />
     </div>
   );
 }

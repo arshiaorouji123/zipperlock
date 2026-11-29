@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import Studio from '../../components/Studio';
+import SectionTutorial from '../../components/SectionTutorial';
 import JsonLd from '../../components/JsonLd';
 import { SITE } from '../../lib/site';
 
@@ -21,16 +22,28 @@ export default function StudioPage() {
       <Suspense fallback={<div className="studio-fallback">Loading the studio…</div>}>
         <Studio />
       </Suspense>
+      <SectionTutorial id="studio" />
       <JsonLd
         data={{
           '@context': 'https://schema.org',
-          '@type': 'WebApplication',
-          name: 'ZipperLock Studio',
-          url: `${SITE.url}/studio/`,
-          applicationCategory: 'DesignApplication',
-          operatingSystem: 'Any (web browser)',
-          offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-          featureList: 'Photo upload and adjustment, metallic zipper styles, clock and text, layers, undo/redo, local projects, PNG/JPEG export at native phone resolutions',
+          '@graph': [
+            {
+              '@type': 'WebApplication',
+              name: 'ZipperLock Studio',
+              url: `${SITE.url}/studio/`,
+              applicationCategory: 'DesignApplication',
+              operatingSystem: 'Any (web browser)',
+              offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+              featureList: 'Photo upload and adjustment, metallic zipper styles, clock and text, layers, undo/redo, local projects, PNG/JPEG export at native phone resolutions',
+            },
+            {
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+                { '@type': 'ListItem', position: 2, name: 'Studio', item: `${SITE.url}/studio/` },
+              ],
+            },
+          ],
         }}
       />
     </div>

@@ -1,7 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import DesignThumb from '../../components/DesignThumb';
+import SectionTutorial from '../../components/SectionTutorial';
+import JsonLd from '../../components/JsonLd';
 import { DEFAULT_DESIGN, type Design } from '../../lib/design';
+import { SITE } from '../../lib/site';
 import { METALS, PULLERS, TEETH, type MetalId, type PullerId, type TeethId, type ZipperOpts } from '../../lib/zipper';
 
 export const metadata: Metadata = {
@@ -184,6 +187,17 @@ export default function StylesPage() {
           ))}
         </div>
       </section>
+      <SectionTutorial id="styles" />
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+            { '@type': 'ListItem', position: 2, name: 'Zipper Styles', item: `${SITE.url}/styles/` },
+          ],
+        }}
+      />
     </div>
   );
 }
